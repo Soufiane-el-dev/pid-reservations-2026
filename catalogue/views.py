@@ -1,5 +1,6 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, get_object_or_404, redirect
 from .models import Artist
+from .forms import ArtistForm
 
 
 def index(request):
@@ -13,4 +14,19 @@ def show(request, artist_id):
     artist = get_object_or_404(Artist, id=artist_id)
     return render(request, 'catalogue/show.html', {
         'artist': artist
+    })
+
+
+def artist_create(request):
+    if request.method == "POST":
+        form = ArtistForm(request.POST)
+
+        if form.is_valid():
+            artist = form.save()
+            return redirect("show", artist_id=artist.id)
+    else:
+        form = ArtistForm()
+
+    return render(request, "catalogue/create.html", {
+        "form": form
     })
