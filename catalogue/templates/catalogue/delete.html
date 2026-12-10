@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Supprimer un artiste</title>
+</head>
+<body>
+    <h1>Supprimer un artiste</h1>
+
+    <p>
+        Es-tu sûr de vouloir supprimer
+        <strong>{{ artist.firstname }} {{ artist.lastname }}</strong> ?
+    </p>
+
+    <p>Cette action est irréversible.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Confirmer la suppression</button>
+    </form>
+
+    <p>
+        <a href="{% url 'show' artist.id %}">
+            Annuler et revenir à la fiche
+        </a>
+    </p>
+</body>
+</html>

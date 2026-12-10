@@ -47,3 +47,14 @@ def artist_update(request, artist_id):
         "form": form,
         "artist": artist,
     })
+
+def artist_delete(request, artist_id):
+    artist = get_object_or_404(Artist, id=artist_id)
+
+    if request.method == "POST":
+        artist.delete()
+        return redirect("index")
+
+    return render(request, "catalogue/delete.html", {
+        "artist": artist
+    })
