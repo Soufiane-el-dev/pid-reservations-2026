@@ -30,3 +30,20 @@ def artist_create(request):
     return render(request, "catalogue/create.html", {
         "form": form
     })
+
+def artist_update(request, artist_id):
+    artist = get_object_or_404(Artist, id=artist_id)
+
+    if request.method == "POST":
+        form = ArtistForm(request.POST, instance=artist)
+
+        if form.is_valid():
+            form.save()
+            return redirect("show", artist_id=artist.id)
+    else:
+        form = ArtistForm(instance=artist)
+
+    return render(request, "catalogue/update.html", {
+        "form": form,
+        "artist": artist,
+    })

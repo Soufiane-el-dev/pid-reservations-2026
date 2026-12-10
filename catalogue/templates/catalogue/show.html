@@ -11,6 +11,12 @@
     <h2>{{ artist.firstname }} {{ artist.lastname }}</h2>
 
     <p>
+        <a href="{% url 'artist_update' artist.id %}">
+            Modifier cet artiste
+        </a>
+    </p>
+
+    <p>
         <a href="{% url 'index' %}">
             Retour à la liste des artistes
         </a>
