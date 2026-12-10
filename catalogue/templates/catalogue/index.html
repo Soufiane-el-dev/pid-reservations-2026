@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
@@ -7,14 +8,22 @@
 <body>
     <h1>Liste des artistes</h1>
 
+    <p>
+        <a href="{% url 'artist_create' %}">
+            Ajouter un artiste
+        </a>
+    </p>
+
     <ul>
-       {% for artist in artists %}
-    <li>
-        <a href="{% url 'show' artist.id %}">{{ artist.name }}</a>
-    </li>
-{% empty %}
-    <li>Aucun artiste disponible.</li>
-{% endfor %}
+        {% for artist in artists %}
+            <li>
+                <a href="{% url 'show' artist.id %}">
+                    {{ artist.firstname }} {{ artist.lastname }}
+                </a>
+            </li>
+        {% empty %}
+            <li>Aucun artiste disponible.</li>
+        {% endfor %}
     </ul>
 </body>
 </html>

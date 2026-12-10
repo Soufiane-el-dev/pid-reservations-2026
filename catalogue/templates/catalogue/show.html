@@ -1,14 +1,19 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <title>Détail de l'artiste</title>
 </head>
 <body>
-    <h1>{{ artist.name }}</h1>
+    <h1>Fiche de l'artiste</h1>
 
-    <p>{{ artist.biography }}</p>
+    <h2>{{ artist.firstname }} {{ artist.lastname }}</h2>
 
-    <a href="/artists/">Retour à la liste des artistes</a>
+    <p>
+        <a href="{% url 'index' %}">
+            Retour à la liste des artistes
+        </a>
+    </p>
 </body>
 </html>
