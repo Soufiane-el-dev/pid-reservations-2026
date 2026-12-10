@@ -27,5 +27,44 @@
             Retour à la liste des artistes
         </a>
     </p>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Détail de l'artiste</title>
+</head>
+<body>
+    <h1>Fiche de l'artiste</h1>
+
+    {% if messages %}
+        <ul>
+            {% for message in messages %}
+                <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <h2>{{ artist.firstname }} {{ artist.lastname }}</h2>
+
+    <p>
+        <a href="{% url 'artist_update' artist.id %}">
+            Modifier cet artiste
+        </a>
+    </p>
+
+    <p>
+        <a href="{% url 'artist_delete' artist.id %}">
+            Supprimer cet artiste
+        </a>
+    </p>
+
+    <p>
+        <a href="{% url 'index' %}">
+            Retour à la liste des artistes
+        </a>
+    </p>
+</body>
+</html>
+
 </body>
 </html>

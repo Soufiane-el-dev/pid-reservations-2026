@@ -8,6 +8,14 @@
 <body>
     <h1>Liste des artistes</h1>
 
+{% if messages %}
+    <ul>
+        {% for message in messages %}
+            <li>{{ message }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
     <p>
         <a href="{% url 'artist_create' %}">
             Ajouter un artiste
