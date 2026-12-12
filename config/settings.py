@@ -108,6 +108,10 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+LOGIN_URL = "/accounts/login/"
+LOGIN_REDIRECT_URL = "/artists/"
+LOGOUT_REDIRECT_URL = "/artists/"
+
 
 # Internationalization
 # https://docs.djangoproject.com/en/5.0/topics/i18n/
