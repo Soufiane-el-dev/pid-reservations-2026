@@ -25,7 +25,7 @@
         {{ user.username }}
     </p>
 
-    <!-- Formulaire de modification du profil -->
+    <!-- Modification du profil -->
     <form method="post">
         {% csrf_token %}
 
@@ -36,6 +36,30 @@
         </button>
     </form>
 
+    <!-- Suppression du compte -->
+    {% if not user.is_superuser %}
+        <hr>
+
+        <h2>Supprimer mon compte</h2>
+
+        <p>
+            Attention : cette action est définitive.
+            Votre compte utilisateur sera supprimé.
+        </p>
+
+        <form method="post"
+              action="{% url 'accounts:delete-account' %}"
+              onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer définitivement votre compte ?');">
+
+            {% csrf_token %}
+
+            <button type="submit">
+                Supprimer définitivement mon compte
+            </button>
+        </form>
+    {% endif %}
+
+    <!-- Retour -->
     <p>
         <a href="{% url 'index' %}">
             Retour à la liste des artistes

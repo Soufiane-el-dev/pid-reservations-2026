@@ -8,6 +8,9 @@ from django.views.generic import CreateView
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_http_methods
 from .forms import UserProfileForm
+from django.views.decorators.http import require_POST
+from django.contrib.auth import logout
+
 
 
 
@@ -49,3 +52,24 @@ def profile(request):
     return render(request, "accounts/profile.html", {
         "form": form
     })
+
+@login_required
+@require_POST
+def delete_account(request):
+    user = request.user
+
+    if user.is_superuser:
+        messages.error(
+            request,
+            "Un super-utilisateur ne peut pas supprimer son compte ici."
+        )
+        return redirect("accounts:profile")
+
+    logout(request)
+    user.delete()
+
+    messages.success(
+        request,
+        "Votre compte a été supprimé avec succès."
+    )
+    return redirect("index")
