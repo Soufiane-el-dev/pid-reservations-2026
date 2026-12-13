@@ -33,11 +33,13 @@
     {% endif %}
 
     <!-- Ajouter un artiste -->
-    <p>
-        <a href="{% url 'artist_create' %}">
-            Ajouter un artiste
-        </a>
-    </p>
+    {% if perms.catalogue.add_artist %}
+        <p>
+            <a href="{% url 'artist_create' %}">
+                Ajouter un artiste
+            </a>
+        </p>
+    {% endif %}
 
     <!-- Liste des artistes -->
     <ul>
