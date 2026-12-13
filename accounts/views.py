@@ -1,10 +1,14 @@
 
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.mixins import UserPassesTestMixin
+from django.contrib.auth.decorators import login_required
+from django.contrib import messages
 from django.urls import reverse_lazy
 from django.views.generic import CreateView
-from django.shortcuts import redirect
-from django.contrib import messages
+from django.shortcuts import redirect, render
+from django.views.decorators.http import require_http_methods
+from .forms import UserProfileForm
+
 
 
 class UserSignUpView(UserPassesTestMixin, CreateView):
@@ -24,3 +28,24 @@ class UserSignUpView(UserPassesTestMixin, CreateView):
             "Vous êtes déjà inscrit !"
         )
         return redirect("index")
+
+
+@login_required
+@require_http_methods(["GET", "POST"])
+def profile(request):
+    if request.method == "POST":
+        form = UserProfileForm(request.POST, instance=request.user)
+
+        if form.is_valid():
+            form.save()
+            messages.success(
+                request,
+                "Votre profil a été mis à jour avec succès."
+            )
+            return redirect("accounts:profile")
+    else:
+        form = UserProfileForm(instance=request.user)
+
+    return render(request, "accounts/profile.html", {
+        "form": form
+    })
